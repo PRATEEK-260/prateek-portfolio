@@ -28,19 +28,20 @@ function Skills() {
   )
 }
 
-export function About() {
+// `alt` renders the red copy: other words, same layout, no ids.
+export function About({ alt }) {
   return (
-    <section id="about" className="section">
-      <ScrollParagraph label={about.label} lines={about.lines} />
+    <section id={alt ? undefined : 'about'} className="section">
+      <ScrollParagraph label={about.label} lines={alt ? about.altLines : about.lines} still={alt} />
       <Skills />
     </section>
   )
 }
 
-export function Work() {
+export function Work({ alt }) {
   return (
-    <section id="work" className="section">
-      <ScrollParagraph label={experience.label} lines={experience.lines} />
+    <section id={alt ? undefined : 'work'} className="section">
+      <ScrollParagraph label={experience.label} lines={alt ? experience.altLines : experience.lines} still={alt} />
       <div className="block-list">
         <p className="label">History</p>
         {history.map((h) => (
@@ -53,6 +54,7 @@ export function Work() {
                 <div>
                   <p className="h3">{h.role}</p>
                   <p className="desc">{h.company}</p>
+                  <p className="desc touch-only">{h.alt}</p>
                 </div>
               </div>
             }
@@ -70,21 +72,22 @@ export function Work() {
       </div>
 
       <div className="spacer" />
-      <ScrollParagraph label={clients.label} lines={clients.lines} />
+      <ScrollParagraph label={clients.label} lines={alt ? clients.altLines : clients.lines} still={alt} />
       <div className="block-list">
         {clients.items.map((c) => (
           <MaskRow
             key={c.name}
+            href={c.href}
             front={
               <div className="row">
                 <h2 className="h1">{c.name}</h2>
-                <p className="desc ghost">{c.desc}</p>
+                <p className="desc ghost">{c.desc} <span className="more">View code ↗</span></p>
               </div>
             }
             back={
               <div className="row">
                 <h2 className="h1">{c.name}</h2>
-                <p className="desc">{c.desc}</p>
+                <p className="desc">{c.desc} <span className="more">View code ↗</span></p>
               </div>
             }
           />
@@ -95,14 +98,15 @@ export function Work() {
   )
 }
 
-function Motto() {
+function Motto({ alt }) {
+  const text = alt ? motto.altText : motto.text
   const [ref, inView] = useInView({ threshold: 0.5 })
   let i = 0
   return (
-    <div className={`motto${inView ? ' is-in' : ''}`} ref={ref} data-cursor="extend">
+    <div className={`motto${alt || inView ? ' is-in' : ''}`} ref={ref} data-cursor="extend">
       <p className="label">{motto.label}</p>
-      <p className="motto_text h1" aria-label={motto.text}>
-        {motto.text.split(' ').map((word, wi) => (
+      <p className="motto_text h1" aria-label={text}>
+        {text.split(' ').map((word, wi) => (
           <span className="word" key={wi} aria-hidden="true">
             {[...word].map((c, ci) => (
               <span className="char" key={ci} style={{ '--i': i++ }}>{c}</span>
@@ -110,15 +114,15 @@ function Motto() {
           </span>
         ))}
       </p>
-      <p className="desc motto_credit">— {motto.credit}</p>
+      <p className="desc motto_credit">— {alt ? motto.altCredit : motto.credit}</p>
     </div>
   )
 }
 
-export function Contact() {
+export function Contact({ alt }) {
   return (
-    <section id="contact" className="section section--contact">
-      <Motto />
+    <section id={alt ? undefined : 'contact'} className="section section--contact">
+      <Motto alt={alt} />
       <div className="contact">
         <div className="contact_col">
           <p className="label">Connect</p>

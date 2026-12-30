@@ -1,13 +1,16 @@
+import { HeroScene } from './HeroScene.jsx'
+
 // Splits each line into characters that rise in with a slight 3D tilt once `play` is true.
-export function Hero({ name, role, lines, play }) {
+export function Hero({ name, role, lines, play, alt }) {
   let index = 0
   return (
     <section className={`hero${play ? ' is-playing' : ''}`}>
-      <div className="hero_bg" aria-hidden="true">
+      {!alt && <div className="hero_bg" aria-hidden="true">
         <span className="hero_blob hero_blob--a" />
         <span className="hero_blob hero_blob--b" />
         <span className="hero_grain" />
-      </div>
+        <HeroScene />
+      </div>}
       <div className="hero_content" data-cursor="extend">
         <p className="hero_subtitle">
           <span className="mask"><span>{name} — {role}</span></span>
