@@ -1,6 +1,6 @@
 # Prateek Jangra — Portfolio
 
-Personal portfolio site: AI/ML and security engineering work, internships (HCLTech, DRDO, Deloitte) and projects.
+Personal portfolio site: AI/ML and security engineering work, internships (HCLTech, DRDO) and projects.
 
 **Live:** https://portfolio-tawny-seven-47.vercel.app
 
